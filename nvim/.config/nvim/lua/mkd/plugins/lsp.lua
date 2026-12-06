@@ -41,6 +41,23 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+-- Swift: format with conform (swift format), not sourcekit-lsp
+vim.lsp.config("sourcekit", {
+  on_attach = on_attach,
+})
+
+-- Rust: format with conform (rustfmt), not rust-analyzer.
+-- Chain nvim-lspconfig's own on_attach so :LspCargoReload keeps working.
+local rust_default_on_attach = vim.lsp.config.rust_analyzer.on_attach
+vim.lsp.config("rust_analyzer", {
+  on_attach = function(client, bufnr)
+    if rust_default_on_attach then
+      rust_default_on_attach(client, bufnr)
+    end
+    on_attach(client)
+  end,
+})
+
 vim.lsp.enable({
   "astro",
   "bashls",
