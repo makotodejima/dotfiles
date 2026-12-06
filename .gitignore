@@ -1,2 +1,7 @@
 **/karabiner/automatic_backups/*
 **/lazy-lock.json
+
+# Claude Code org-synced skills (managed by Claude, not me)
+claude/.claude/skills/synced/
+# Claude Code per-session runtime state
+claude/.claude/session-env/
