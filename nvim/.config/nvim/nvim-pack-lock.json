@@ -89,10 +89,6 @@
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
-    "tmux.nvim": {
-      "rev": "ee875d76f2c06fa36ace1d0bc5fba470ccad80a0",
-      "src": "https://github.com/aserowy/tmux.nvim"
-    },
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
