@@ -57,7 +57,7 @@ vim.pack.add({
   "https://github.com/tpope/vim-surround",
   "https://github.com/tpope/vim-vinegar",
   "https://github.com/tpope/vim-unimpaired",
-  "https://github.com/aserowy/tmux.nvim",
+  -- "https://github.com/aserowy/tmux.nvim",
   "https://github.com/stevearc/oil.nvim",
   "https://github.com/gbprod/yanky.nvim",
   "https://github.com/numToStr/Comment.nvim",
@@ -69,15 +69,15 @@ vim.g.copilot_filetypes = {
   gitcommit = true,
 }
 
-require("tmux").setup({
-  copy_sync = {
-    -- enables copy sync and overwrites all register actions to sync registers
-    -- *, +, unnamed, and 0 till 9 from tmux in advance
-    enable = false,
-  },
-  navigation = { enable_default_keybindings = true },
-  resize = { enable_default_keybindings = true, resize_step_x = 4, resize_step_y = 4 },
-})
+-- require("tmux").setup({
+--   copy_sync = {
+--     -- enables copy sync and overwrites all register actions to sync registers
+--     -- *, +, unnamed, and 0 till 9 from tmux in advance
+--     enable = false,
+--   },
+--   navigation = { enable_default_keybindings = true },
+--   resize = { enable_default_keybindings = true, resize_step_x = 4, resize_step_y = 4 },
+-- })
 
 require("oil").setup({
   default_file_explorer = false,
@@ -102,3 +102,24 @@ vim.keymap.set({ "n", "x" }, "P", "<Plug>(YankyPutBefore)")
 vim.keymap.set({ "n", "x" }, "gp", "<Plug>(YankyGPutAfter)")
 vim.keymap.set({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)")
 vim.keymap.set("n", "<c-n>", "<Plug>(YankyPreviousEntry)")
+
+-- Neovim in Rex
+vim.pack.add({
+  "https://github.com/smart-splits-nvim/smart-splits.nvim",
+  "https://github.com/rawnly/smart-splits-backend-rex",
+})
+
+require("smart-splits-backend-rex").setup({})
+
+local ss = require("smart-splits")
+
+ss.setup({
+  mux = {
+    backend = "smart-splits-backend-rex",
+  },
+})
+
+vim.keymap.set("n", "<C-h>", ss.move_cursor_left)
+vim.keymap.set("n", "<C-j>", ss.move_cursor_down)
+vim.keymap.set("n", "<C-k>", ss.move_cursor_up)
+vim.keymap.set("n", "<C-l>", ss.move_cursor_right)
