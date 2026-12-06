@@ -70,7 +70,7 @@ vim.keymap.set("v", "<leader>cl", function()
 end)
 
 -- Terminal mode mappings for tmux navigation
-vim.keymap.set("t", "<C-h>", [[<C-\><C-n><cmd>lua require("tmux").move_left()<CR>]], { silent = true })
-vim.keymap.set("t", "<C-j>", [[<C-\><C-n><cmd>lua require("tmux").move_bottom()<CR>]], { silent = true })
-vim.keymap.set("t", "<C-k>", [[<C-\><C-n><cmd>lua require("tmux").move_top()<CR>]], { silent = true })
-vim.keymap.set("t", "<C-l>", [[<C-\><C-n><cmd>lua require("tmux").move_right()<CR>]], { silent = true })
+-- vim.keymap.set("t", "<C-h>", [[<C-\><C-n><cmd>lua require("tmux").move_left()<CR>]], { silent = true })
+-- vim.keymap.set("t", "<C-j>", [[<C-\><C-n><cmd>lua require("tmux").move_bottom()<CR>]], { silent = true })
+-- vim.keymap.set("t", "<C-k>", [[<C-\><C-n><cmd>lua require("tmux").move_top()<CR>]], { silent = true })
+-- vim.keymap.set("t", "<C-l>", [[<C-\><C-n><cmd>lua require("tmux").move_right()<CR>]], { silent = true })
