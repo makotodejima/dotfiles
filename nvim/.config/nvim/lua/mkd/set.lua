@@ -30,6 +30,11 @@ vim.o.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 vim.o.grepprg = "rg --smart-case --vimgrep"
 
 -- netrw
+if vim.fn.has("nvim-0.13") == 1 then
+  vim.g.loaded_nvim_dir_plugin = 1
+  vim.cmd("packadd netrw")
+end
+
 vim.g.netrw_banner = 0
 vim.g.netrw_browse_split = 2
 vim.g.netrw_bufsettings = "noma nomod nu rnu nobl nowrap ro"
